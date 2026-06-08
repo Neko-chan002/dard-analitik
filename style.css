@@ -1,0 +1,186 @@
+/* 
+ * Neko-Chan Custom Styling
+ * Desain Estetika Premium Dasbor Visualisasi Data & Spasial
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --font-primary: 'Outfit', sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+  --bg-color: #f8fafc;
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(15, 23, 42, 0.08);
+  --glow-color: #4f46e5;
+}
+
+body {
+  font-family: var(--font-primary);
+  background-color: var(--bg-color);
+  color: #1e293b;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.06) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(236, 72, 153, 0.04) 0px, transparent 50%),
+    radial-gradient(at 50% 100%, rgba(16, 185, 129, 0.03) 0px, transparent 50%);
+  min-height: 100vh;
+}
+
+/* Typography */
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+/* Glassmorphism Panel */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* Drag and Drop Zone Styles */
+.dropzone {
+  border: 2px dashed rgba(255, 255, 255, 0.15);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.dropzone.dragover {
+  border-color: #6366f1;
+  background: rgba(99, 102, 241, 0.08);
+  transform: scale(0.99);
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.2);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Interactive Table Styling */
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+th {
+  background: rgba(0, 0, 0, 0.02);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+td {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  font-size: 0.875rem;
+  transition: background-color 0.2s;
+}
+tr:hover td {
+  background: rgba(0, 0, 0, 0.01);
+}
+
+/* Glow effects */
+.glow-effect {
+  position: relative;
+}
+.glow-effect::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(45deg, #6366f1, #ec4899);
+  z-index: -1;
+  opacity: 0.1;
+  filter: blur(10px);
+  transition: opacity 0.3s;
+}
+.glow-effect:hover::after {
+  opacity: 0.2;
+}
+
+/* Chart & Map Containers */
+#chart-container, #map-container {
+  transition: opacity 0.3s ease;
+}
+
+/* Select & Inputs Styling */
+select, input[type="text"] {
+  background-color: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  color: #1e293b;
+  transition: all 0.3s;
+}
+select:focus, input[type="text"]:focus {
+  border-color: rgba(79, 70, 229, 0.5);
+  box-shadow: 0 0 10px rgba(79, 70, 229, 0.1);
+  outline: none;
+}
+
+/* Kunci interaksi visual sumbu Y dinonaktifkan */
+.checkbox-disabled {
+  opacity: 0.35;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+/* --- LEAFLET LIGHT THEME --- */
+#leaflet-map {
+  background-color: #f1f5f9 !important;
+}
+
+/* Biarkan warna asli ubin peta (tanpa inversi) agar terang */
+#leaflet-map .leaflet-tile {
+  filter: none;
+}
+
+/* Kustomisasi pop-up Leaflet */
+#leaflet-map .leaflet-popup-content-wrapper,
+#leaflet-map .leaflet-popup-tip {
+  background: rgba(255, 255, 255, 0.95) !important;
+  color: #1e293b !important;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+#leaflet-map .leaflet-popup-content {
+  font-family: var(--font-primary);
+  font-size: 11px;
+  margin: 12px 16px;
+}
+
+#leaflet-map .leaflet-popup-content h4 {
+  font-family: var(--font-display);
+  font-size: 13px;
+  margin-bottom: 6px;
+  color: #0f172a;
+}
+
+/* Kustomisasi tombol kontrol Leaflet (+/- zoom) */
+#leaflet-map .leaflet-bar {
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  background-color: rgba(255, 255, 255, 0.85) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+}
+
+#leaflet-map .leaflet-bar a {
+  background-color: transparent !important;
+  color: #475569 !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05) !important;
+  transition: all 0.2s;
+}
+
+#leaflet-map .leaflet-bar a:hover {
+  background-color: rgba(0, 0, 0, 0.05) !important;
+  color: #0f172a !important;
+}
